@@ -1,0 +1,319 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    /* Card colors */
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    /* Popover colors */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    /* Primary brand colors - Modern blue */
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary colors - Subtle gray */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+
+    /* Muted colors for subtle elements */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    /* Accent colors - Complementary to primary */
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+
+    /* Destructive colors - For errors/delete actions */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Success colors - For confirmations */
+    --success: 142.1 76.2% 36.3%;
+    --success-foreground: 210 40% 98%;
+
+    /* Warning colors - For alerts */
+    --warning: 47.9 95.8% 53.1%;
+    --warning-foreground: 26 83.3% 14.1%;
+
+    /* Border colors */
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+
+    /* Ring colors for focus states */
+    --ring: 221.2 83.2% 53.3%;
+
+    /* Chart colors for data visualization */
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+    /* E-commerce specific colors */
+    --price: 142.1 76.2% 36.3%;
+    --price-foreground: 210 40% 98%;
+    --sale: 0 84.2% 60.2%;
+    --sale-foreground: 210 40% 98%;
+    --stock-low: 47.9 95.8% 53.1%;
+    --stock-out: 0 84.2% 60.2%;
+    --rating: 47.9 95.8% 53.1%;
+
+    /* Border radius */
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Dark mode base colors */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    /* Dark mode card colors */
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    /* Dark mode popover colors */
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Dark mode primary colors */
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+
+    /* Dark mode secondary colors */
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Dark mode muted colors */
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    /* Dark mode accent colors */
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Dark mode destructive colors */
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Dark mode success colors */
+    --success: 142.1 70.6% 45.3%;
+    --success-foreground: 210 40% 98%;
+
+    /* Dark mode warning colors */
+    --warning: 47.9 95.8% 53.1%;
+    --warning-foreground: 26 83.3% 14.1%;
+
+    /* Dark mode border colors */
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+
+    /* Dark mode ring colors */
+    --ring: 224.3 76.3% 94.1%;
+
+    /* Dark mode chart colors */
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+
+    /* Dark mode e-commerce specific colors */
+    --price: 142.1 70.6% 45.3%;
+    --price-foreground: 210 40% 98%;
+    --sale: 0 62.8% 30.6%;
+    --sale-foreground: 210 40% 98%;
+    --stock-low: 47.9 95.8% 53.1%;
+    --stock-out: 0 62.8% 30.6%;
+    --rating: 47.9 95.8% 53.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar for modern look */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+
+  /* Smooth transitions for better UX */
+  * {
+    transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Remove default button focus styles */
+  button:focus {
+    @apply outline-none;
+  }
+
+  /* Improved text selection */
+  ::selection {
+    @apply bg-primary/20;
+  }
+
+  /* Form elements styling */
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    display: none;
+  }
+}
+
+@layer components {
+  /* E-commerce specific utility classes */
+  .price-text {
+    @apply text-success font-semibold;
+  }
+
+  .sale-badge {
+    @apply bg-sale text-sale-foreground text-xs font-bold px-2 py-1 rounded-full;
+  }
+
+  .rating-stars {
+    @apply text-rating;
+  }
+
+  .stock-low {
+    @apply text-stock-low;
+  }
+
+  .stock-out {
+    @apply text-stock-out;
+  }
+
+  /* Card hover effects */
+  .product-card {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  /* Button variants */
+  .btn-gradient {
+    @apply bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-primary-foreground;
+  }
+
+  /* Loading animation */
+  .animate-pulse-slow {
+    animation: pulse 3s infinite;
+  }
+
+  /* Shimmer effect for loading states */
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-background/80 backdrop-blur-md border border-border/50;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  /* Container queries for responsive design */
+  .container-xs {
+    @apply max-w-xs mx-auto px-4;
+  }
+
+  .container-sm {
+    @apply max-w-sm mx-auto px-4;
+  }
+
+  .container-md {
+    @apply max-w-md mx-auto px-4;
+  }
+
+  .container-lg {
+    @apply max-w-lg mx-auto px-4;
+  }
+
+  .container-xl {
+    @apply max-w-xl mx-auto px-4;
+  }
+
+  .container-2xl {
+    @apply max-w-2xl mx-auto px-4;
+  }
+
+  .container-3xl {
+    @apply max-w-3xl mx-auto px-4;
+  }
+
+  .container-4xl {
+    @apply max-w-4xl mx-auto px-4;
+  }
+
+  .container-5xl {
+    @apply max-w-5xl mx-auto px-4;
+  }
+
+  .container-6xl {
+    @apply max-w-6xl mx-auto px-4;
+  }
+
+  .container-7xl {
+    @apply max-w-7xl mx-auto px-4;
+  }
+
+  /* Safe area utilities for mobile */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-left {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .safe-right {
+    padding-right: env(safe-area-inset-right);
+  }
+}
